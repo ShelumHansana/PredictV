@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090b14"/>
+      <stop offset="100%" stop-color="#131629"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes stream { to { stroke-dashoffset: -36; } }
+      .flow { stroke-dasharray: 6 6; animation: stream 1.5s linear infinite; }
+    </style>
+  </defs>
+  <rect width="1200" height="220" rx="18" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="218.5" rx="17.25" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="34" y="34" class="mono" font-size="11.5" font-weight="700" fill="#c084fc" letter-spacing="1.2">⚙️ 4-STAGE HYBRID DIAGNOSTIC DECISION PIPELINE</text>
+  <text x="1166" y="34" text-anchor="end" class="mono" font-size="11" fill="#64748b">EXPLAINABLE • DOMAIN-GATED • SELF-IMPROVING</text>
+  <line x1="34" y1="46" x2="1166" y2="46" stroke="#1e293b"/>
+
+  <line x1="160" y1="132" x2="1040" y2="132" stroke="#c084fc" stroke-width="2" stroke-opacity="0.5" class="flow"/>
+
+  <g transform="translate(34, 64)">
+    <rect width="266" height="134" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="20" y="32" class="sans" font-size="15.5" font-weight="700" fill="#f8fafc">1️⃣ Guided 4-Step Check</text>
+    <text x="20" y="56" class="sans" font-size="12.5" fill="#94a3b8">• Bike Profile &amp; Service State</text>
+    <text x="20" y="76" class="sans" font-size="12.5" fill="#94a3b8">• Rider Symptoms (EN / සිංහල)</text>
+    <text x="20" y="96" class="sans" font-size="12.5" fill="#94a3b8">• Optional Exhaust Gas Values</text>
+    <text x="20" y="120" class="mono" font-size="10.5" fill="#38bdf8">Frontend + Three.js 3D</text>
+  </g>
+
+  <g transform="translate(322, 64)">
+    <rect width="266" height="134" rx="12" fill="#0f172a" stroke="#c084fc" stroke-opacity="0.45"/>
+    <text x="20" y="32" class="sans" font-size="15.5" font-weight="700" fill="#f8fafc">2️⃣ Expert Rules + EcoSri</text>
+    <text x="20" y="56" class="sans" font-size="12.5" fill="#94a3b8">• 11 Weighted Motorbike Faults</text>
+    <text x="20" y="76" class="sans" font-size="12.5" fill="#94a3b8">• SL Emission Limits (CO/HC)</text>
+    <text x="20" y="96" class="sans" font-size="12.5" fill="#94a3b8">• Transparent Evidence Trace</text>
+    <text x="20" y="120" class="mono" font-size="10.5" fill="#c084fc">knowledge.py + engine.py</text>
+  </g>
+
+  <g transform="translate(610, 64)">
+    <rect width="266" height="134" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="20" y="32" class="sans" font-size="15.5" font-weight="700" fill="#f8fafc">3️⃣ Mixture RandomForest</text>
+    <text x="20" y="56" class="sans" font-size="12.5" fill="#94a3b8">• Normal / Rich / Lean-Ignition</text>
+    <text x="20" y="76" class="sans" font-size="12.5" fill="#94a3b8">• Range-Gated Safety Check</text>
+    <text x="20" y="96" class="sans" font-size="12.5" fill="#94a3b8">• Corroborates Rider Evidence</text>
+    <text x="20" y="120" class="mono" font-size="10.5" fill="#34d399">mixture_full / basic.joblib</text>
+  </g>
+
+  <g transform="translate(898, 64)">
+    <rect width="268" height="134" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="20" y="32" class="sans" font-size="15.5" font-weight="700" fill="#f8fafc">4️⃣ Mechanic Loop</text>
+    <text x="20" y="56" class="sans" font-size="12.5" fill="#94a3b8">• Actionable Step-by-Step Fixes</text>
+    <text x="20" y="76" class="sans" font-size="12.5" fill="#94a3b8">• Confirmed Workshop Feedback</text>
+    <text x="20" y="96" class="sans" font-size="12.5" fill="#94a3b8">• Retrains Symptom Classifier</text>
+    <text x="20" y="120" class="mono" font-size="10.5" fill="#fbbf24">train_symptoms.py (≥150)</text>
+  </g>
+</svg>

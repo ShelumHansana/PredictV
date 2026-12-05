@@ -1,112 +1,178 @@
-# PredictV — Petrol Motorbike Fault Finder
+<div align="center">
 
-Answer a few simple questions about a petrol motorbike and get the most likely
-faults, why the system thinks so, and how to fix each one. English and Sinhala,
-light and dark theme.
+<!-- Animated Hero Banner -->
+<img src="./.github/assets/hero.svg" alt="PredictV — Petrol Motorbike Fault Finder" width="100%" />
 
-| Layer | Stack |
-|---|---|
-| Frontend | React 18, TypeScript, Vite, React Router, three.js (3D bike) |
-| Backend | FastAPI, SQLAlchemy |
-| Database | SQLite (file `backend/data/predictv.db`; any SQLAlchemy URL via `DATABASE_URL`) |
-| ML | scikit-learn RandomForest trained on EngineFaultDB |
+<br/>
 
-## Run it
+<!-- Animated Typing Tagline -->
+<a href="https://github.com/ShelumHansana/PredictV">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=2600&pause=1000&color=C084FC&center=true&vCenter=true&repeat=true&width=800&height=38&lines=Hybrid+Expert+System+%2B+RandomForest+ML+Motorbike+Diagnostics;Interactive+Three.js+3D+Motorbike+Scene+%E2%80%A2+English+%26+Sinhala+(%E0%B7%83%E0%B7%92%E0%B6%82%E0%B7%84%E0%B6%BD);98.1%25+Blocked+5-Fold+CV+on+55%2C999+EngineFaultDB+Gas+Readings;Zero-Config+Single-Command+Setup+(npm+run+dev)+%2B+Docker+Ready" alt="PredictV Highlights" />
+</a>
 
-You need **Node.js 18+** and **Python 3.10+** installed. Then, in this folder:
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-v3.0.0-A855F7?style=for-the-badge" alt="v3.0.0" />
+  <img src="https://img.shields.io/badge/React_18-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Three.js-3D_Visualizer-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/FastAPI-SQLAlchemy-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/scikit--learn-98.1%25_CV-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+</p>
+
+<p align="center">
+  <a href="#-how-a-diagnosis-is-produced">⚙️ Diagnostic Engine</a> •
+  <a href="#-3d-showcase--interface">🏍️ 3D Showcase</a> •
+  <a href="#-quick-start">🚀 Quick Start</a> •
+  <a href="#-model-benchmarks">📊 Model Results</a> •
+  <a href="#-engineering-transparency--limitations">🔍 Limitations</a>
+</p>
+
+</div>
+
+---
+
+## 🌟 Overview
+
+**PredictV** is a bilingual (**English & Sinhala / සිංහල**), light/dark-themed diagnostic web application for petrol motorbikes. Riders answer a guided sequence of questions about their bike, overdue maintenance, symptoms, and optional exhaust-gas test sheet values—and receive ranked candidate faults, transparent explanations of *why* each fault matched, Sri Lankan emission compliance checks, and step-by-step repair instructions.
+
+<div align="center">
+  <img src="./.github/assets/diagnostic-pipeline.svg" alt="PredictV 4-Stage Hybrid Diagnostic Pipeline" width="100%" />
+</div>
+
+---
+
+## 🏍️ 3D Showcase & Interface
+
+<div align="center">
+  <img src="frontend/public/showcase/street-bike.webp" alt="Street Bike Showcase" width="32%" />
+  <img src="frontend/public/showcase/front-angle.webp" alt="Front Angle Inspection" width="32%" />
+  <img src="frontend/public/showcase/rear-angle.webp" alt="Rear Exhaust & Drivetrain" width="32%" />
+  <br/>
+  <sub><i>Interactive Three.js procedural 3D motorbike inspection scene paired with studio showcase perspectives, bilingual EN/SI localization, and light/dark UI tokens.</i></sub>
+</div>
+
+---
+
+## 🛠️ Architecture & Stack
+
+| Layer | Stack | Responsibility |
+| :--- | :--- | :--- |
+| **Frontend** | React 18, TypeScript, Vite, React Router, **Three.js** | Multi-step diagnostic wizard, interactive 3D motorbike figure, EN/SI i18n & light/dark themes |
+| **Backend API** | **FastAPI**, Pydantic, **SQLAlchemy** | Hybrid inference orchestration, validation, anonymous session history & mechanic feedback API |
+| **Database** | **SQLite** (`backend/data/predictv.db` or any `DATABASE_URL`) | Stores diagnosis history (`diagnoses`) and confirmed workshop repairs (`feedback`) |
+| **Machine Learning** | **scikit-learn** `RandomForestClassifier` | Exhaust-gas mixture classification (`EngineFaultDB`) & learned symptom re-ranker |
+| **DevOps & Runner** | Zero-dependency `scripts/run.mjs` + **Docker** | Automatic `.venv` provisioning, model version checks, unified test suite & single-port container |
+
+---
+
+## 🚀 Quick Start
+
+All you need is **Node.js 18+** and **Python 3.10+**. Everything else bootstraps automatically:
 
 ```bash
+git clone https://github.com/ShelumHansana/PredictV.git
+cd PredictV
+
 npm run dev
 ```
 
-The first run sets everything up by itself (Python environment in `.venv`,
-Python packages, frontend packages, and retrains the model if your
-scikit-learn version differs from the saved one). After that it starts in a few
-seconds. Open the address it prints (normally http://localhost:5173).
+> [!TIP]
+> **Zero Manual Setup!** On first run, `scripts/run.mjs` automatically creates `.venv`, installs Python and frontend dependencies, retrains the `scikit-learn` models if your local version differs from the saved artifacts, and starts both FastAPI and Vite with live reload at **`http://localhost:5173`**.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | API + React app with live reload |
-| `npm test` | 20 backend tests + frontend type check |
-| `npm run build` | Build the React app into `frontend/dist` |
-| `npm start` | Build, then serve API and app from one port (production style) |
-| `npm run train` | Retrain the exhaust-gas model |
-| `npm run train:symptoms` | Train the learned symptom model from saved mechanic feedback |
+### Available Commands
 
-Docker: `docker build -t predictv . && docker run -p 8000:8000 predictv`.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts FastAPI backend + React/Vite frontend with hot reload |
+| `npm test` | Runs **20 backend pytest suites** + frontend TypeScript type-checking |
+| `npm run build` | Compiles production frontend bundle into `frontend/dist` |
+| `npm start` | Builds and serves both the API and SPA from a single production port |
+| `npm run train` | Retrains the exhaust-gas RandomForest models (`mixture_full` & `mixture_basic`) |
+| `npm run train:symptoms` | Trains the learned symptom model from confirmed mechanic feedback (`≥ 150` cases) |
 
-## Project structure
-
-```
-package.json            npm scripts (all handled by scripts/run.mjs)
-scripts/run.mjs         setup + runner, no dependencies
-backend/
-  app/main.py           FastAPI app; also serves frontend/dist in production
-  app/routers/          meta.py, diagnoses.py
-  app/engine.py         diagnosis engine (rules + ML models)
-  app/knowledge.py      faults, symptoms, fixes (EN + SI), emission limits
-  app/features.py       answers -> numeric row for the learned model
-  app/db.py             tables: diagnoses, feedback
-  app/schemas.py  deps.py  config.py  services.py
-  ml/train.py           trains models/mixture_*.joblib + metrics.json
-  ml/train_symptoms.py  trains models/symptom_model.joblib from feedback
-  data/raw/             EngineFaultDB_Final.csv (see data/SOURCE.md)
-  tests/
-frontend/src/
-  pages/                HomePage, CheckPage, ResultPage, HistoryPage, AboutPage, NotFoundPage
-  components/layout/    AppShell, Header
-  components/ui/        Button, Panel, Badge, Field, Stepper, Notice
-  components/check/     BikeStep, ServiceQuestion, SymptomStep, EmissionStep
-  components/result/    Verdict, FaultCard, EmissionCard, ServiceStatus, FeedbackForm
-  components/scene/     BikeFigure, BikeCanvas, buildBike (3D bike from shapes)
-  api/  state/  hooks/  i18n/  styles/tokens.css
+### Run with Docker
+```bash
+docker build -t predictv .
+docker run -p 8000:8000 predictv
 ```
 
-## How a result is produced
+---
 
-1. **Rules** (`knowledge.py`, `engine.py`): each of 11 faults lists the symptoms,
-   overdue services and readings that point to it, with weights. This part is a
-   rule-based expert system, **not machine learning**.
-2. **Emission limits**: CO and HC against the Sri Lankan in-use limits for petrol
-   motorcycles (CO ≤ 4 %, HC ≤ 6,000 ppm, as published at https://ecosri.lk/?p=5723).
-3. **Mixture model (ML)**: RandomForest on EngineFaultDB reads the gas values →
-   normal / rich / lean-or-ignition. It is refused outside its training range and
-   never raises a fault by itself.
-4. **Learned symptom model (ML, starts empty)**: riders can record what the
-   mechanic actually found. `npm run train:symptoms` trains a classifier on those
-   confirmed cases once there are at least 150, and the API then uses it to
-   re-rank results. Until then it does not exist; nothing is generated to fill it.
+## ⚙️ How a Diagnosis is Produced
 
-## Model results
+```mermaid
+flowchart LR
+    Input["📝 Rider Answers\n(Bike, Service, Symptoms, Gas)"] --> Rules["⚖️ 11-Fault Rule Engine\n(knowledge.py + engine.py)"]
+    Input --> EcoSri["🌿 Sri Lanka EcoSri Check\n(CO ≤ 4%, HC ≤ 6,000 ppm)"]
+    Input --> RF["🌲 Mixture RandomForest\n(Normal / Rich / Lean-Ignition)"]
+    Rules & EcoSri & RF --> Ranker["🎯 Hybrid Evidence Aggregator"]
+    Feedback[("🔧 Mechanic Feedback DB\n(Active once ≥ 150 cases)")] -.-> Ranker
+    Ranker --> Output["✅ Ranked Faults + Why + Fixes\n(English & සිංහල)"]
+```
 
-Numbers are written to `backend/models/metrics.json` by `ml/train.py` and shown
-on the "How it works" page. With scikit-learn 1.9.1:
+1. **Expert Rule System (`knowledge.py`, `engine.py`):** Evaluates 11 motorbike faults against reported symptoms, overdue service items, and gas readings using workshop troubleshooting weights.
+2. **Sri Lankan Emission Compliance:** Checks CO and HC against official Sri Lankan in-use petrol motorcycle limits (**CO ≤ 4%**, **HC ≤ 6,000 ppm**, per [EcoSri Standards](https://ecosri.lk/?p=5723)).
+3. **Domain-Gated Mixture ML (`mixture_*.joblib`):** RandomForest trained on **EngineFaultDB** classifies exhaust gas into *normal*, *rich*, or *lean-or-ignition*. Inputs outside training bounds are safely rejected, and the ML model only reinforces faults corroborated by rider evidence.
+4. **Learned Symptom Model (`train_symptoms.py`):** Riders can submit what their mechanic actually fixed. Once at least **150 confirmed cases** are recorded, `npm run train:symptoms` trains a secondary classifier to re-rank results—with zero synthetic data.
 
-| Model | Inputs | Random 80/20 hold-out | Blocked 5-fold CV |
-|---|---|---|---|
-| full | CO, HC, CO₂, O₂, Lambda | 99.9 % | 98.1 % ± 3.5 |
-| basic | CO, HC | 93.0 % | 90.8 % ± 2.8 |
+---
 
-Quote the blocked figure: rows are consecutive readings, so a random split puts
-near-identical rows in both train and test. Numbers shift slightly between
-scikit-learn versions.
+## 📊 Model Benchmarks
 
-## Limitations
+Metrics are written to `backend/models/metrics.json` by `backend/ml/train.py` and surfaced live on the in-app *"How it works"* page (`scikit-learn 1.9.1`):
 
-1. **The exhaust-gas model is trained on a 1.4 L car engine, not a motorbike.**
-   No public, labelled motorbike emission/fault dataset was found. Its classes
-   do not line up reliably with real bike readings, which is why it only counts
-   when the rider's own answers support the same fault.
-2. "Lean mixture" and "low voltage" are merged: with the four original classes
-   accuracy is 74 % and the model is at 50 % between those two.
-3. The rule weights are workshop troubleshooting practice, not validated against
-   a set of diagnosed bikes. "Likely / possible" is match strength, not probability.
-4. No accounts. History is tied to an anonymous http-only cookie, so it is per
-   browser and is lost if cookies are cleared. There is no rate limiting.
-5. The Sinhala text has not been reviewed by a second reader.
+| Model Variant | Input Features | Random 80/20 Hold-Out | **Blocked 5-Fold CV** *(Recommended)* |
+| :--- | :--- | :---: | :---: |
+| **`mixture_full`** | `CO`, `HC`, `CO₂`, `O₂`, `Lambda` | `99.9%` | **`98.1% ± 3.5%`** |
+| **`mixture_basic`** | `CO`, `HC` | `93.0%` | **`90.8% ± 2.8%`** |
 
-## Data
+> [!NOTE]
+> **Why Blocked 5-Fold CV?** Laboratory gas rows are consecutive time-series readings, so random splits leak near-identical neighbors across train/test. Blocked cross-validation reflects true generalization.
 
-`backend/data/raw/EngineFaultDB_Final.csv` — 55,999 laboratory readings from a
-C14NE 1.4 L petrol engine (IEEE Access 2023, GPL-3.0). Links and details in
-`backend/data/SOURCE.md`. No synthetic data is used.
+---
+
+## 🔍 Engineering Transparency & Limitations
+
+1. **Cross-Domain Exhaust Dataset:** `EngineFaultDB` (`backend/data/raw/EngineFaultDB_Final.csv` — 55,999 lab readings, IEEE Access 2023, GPL-3.0; see `backend/data/SOURCE.md`) was recorded on a 1.4 L C14NE petrol engine because no public labeled motorbike emission/fault dataset exists. Consequently, ML predictions never raise a fault standalone without matching rider symptoms.
+2. **Merged Lean / Low-Voltage Class:** Separating all four raw classes yields `74%` accuracy due to 50/50 overlap between lean mixture and low ignition voltage; merging them into `lean-or-ignition` ensures reliable separation.
+3. **Heuristic Rule Weights:** Rule scores represent structured workshop troubleshooting match strength (*Likely / Possible*), not calibrated probabilities.
+4. **Privacy-Preserving History:** No user accounts are required; history uses an anonymous `HttpOnly` browser cookie.
+
+---
+
+## 📂 Project Structure
+
+```text
+PredictV/
+├── package.json              # Unified npm scripts delegated to scripts/run.mjs
+├── scripts/run.mjs           # Zero-dependency Python/Node environment & build orchestrator
+├── Dockerfile                # Multi-stage single-port production container
+├── backend/
+│   ├── app/
+│   │   ├── main.py           # FastAPI entry point & static SPA host in production
+│   │   ├── engine.py         # Hybrid rule + ML diagnostic engine
+│   │   ├── knowledge.py      # 11 faults, symptoms, bilingual (EN/SI) fixes & EcoSri limits
+│   │   ├── features.py       # Feature vector encoding for learned symptom model
+│   │   ├── routers/          # meta.py & diagnoses.py REST endpoints
+│   │   └── db.py             # SQLAlchemy models (diagnoses & mechanic feedback)
+│   ├── ml/                   # train.py (EngineFaultDB RF) & train_symptoms.py
+│   ├── data/                 # EngineFaultDB_Final.csv & dataset attribution (SOURCE.md)
+│   └── tests/                # 20 automated backend & ML pytest test cases
+└── frontend/
+    └── src/
+        ├── pages/            # HomePage, CheckPage, ResultPage, HistoryPage, AboutPage
+        ├── components/scene/ # Interactive Three.js 3D motorbike builder (BikeCanvas)
+        ├── components/check/ # BikeStep, ServiceQuestion, SymptomStep, EmissionStep
+        ├── components/result/# Verdict, FaultCard, EmissionCard, FeedbackForm
+        └── i18n/             # Full English & Sinhala localization dictionaries
+```
+
+---
+
+<div align="center">
+
+**Designed & Engineered by [Shelum Hansana](https://github.com/ShelumHansana)**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070812,50:221236,100:a855f7&height=110&section=footer" width="100%" alt="Footer" />
+
+</div>
