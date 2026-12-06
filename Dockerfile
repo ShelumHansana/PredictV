@@ -7,6 +7,7 @@ COPY frontend ./
 RUN npm run build
 
 FROM python:3.12-slim
+RUN useradd -m -u 1000 appuser
 WORKDIR /srv
 COPY backend/requirements.txt backend/
 RUN pip install --no-cache-dir -r backend/requirements.txt
@@ -14,7 +15,10 @@ COPY backend backend
 # retrain so the saved models match the scikit-learn version in this image
 RUN python backend/ml/train.py
 COPY --from=web /web/dist frontend/dist
+RUN mkdir -p /srv/backend/data && chown -R appuser:appuser /srv && chmod -R 777 /srv/backend/data
+USER appuser
 ENV COOKIE_SECURE=1
-EXPOSE 8000
+ENV PORT=7860
+EXPOSE 7860
 WORKDIR /srv/backend
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860}"]

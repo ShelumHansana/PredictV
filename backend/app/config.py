@@ -16,6 +16,8 @@ FRONTEND_DIST = PROJECT_DIR / "frontend" / "dist"
 
 # Set COOKIE_SECURE=1 when the site is served over https.
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", "0") == "1"
+_samesite = os.getenv("COOKIE_SAMESITE", "none" if COOKIE_SECURE else "lax").lower()
+COOKIE_SAMESITE = _samesite if _samesite in ("lax", "strict", "none") else "lax"
 COOKIE_NAME = "pv_client"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
